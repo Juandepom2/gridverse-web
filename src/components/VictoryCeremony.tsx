@@ -460,7 +460,7 @@ export const VictoryCeremony: React.FC<VictoryCeremonyProps> = ({
     return (
       <div
         onClick={handleSkipAnticipation}
-        className="p-6 sm:p-10 text-center flex flex-col items-center justify-center gap-6 my-auto min-h-[360px] cursor-pointer select-none spreadsheet-grid-bg"
+        className="flex-1 w-full p-6 sm:p-10 text-center flex flex-col items-center justify-center gap-6 cursor-pointer select-none spreadsheet-grid-bg"
       >
         <div className="relative flex items-center justify-center">
           <div className="absolute w-32 h-32 rounded-full bg-gv-primary/20 blur-xl animate-pulse" />
@@ -490,7 +490,8 @@ export const VictoryCeremony: React.FC<VictoryCeremonyProps> = ({
 
   // ── STAGES 2 & 3: CEREMONY LAYER + AFTERGLOW ───────────────────────────────
   return (
-    <div className="p-4 sm:p-8 text-center flex flex-col items-center gap-3 sm:gap-4 my-auto overflow-y-auto max-h-full animate-fade-in">
+    <div className="flex-1 w-full overflow-y-auto spreadsheet-grid-bg">
+      <div className="max-w-xl mx-auto w-full min-h-full p-4 sm:p-8 text-center flex flex-col items-center justify-center gap-3 sm:gap-4 animate-fade-in">
       <div ref={celdiContainerRef} className="relative flex items-center justify-center shrink-0">
         <div className="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gv-primary/20 blur-xl" />
         <CeldiMascot
@@ -783,6 +784,7 @@ export const VictoryCeremony: React.FC<VictoryCeremonyProps> = ({
             pt: 'Voltar ao Mapa',
           })}
         </button>
+      </div>
       </div>
     </div>
   );

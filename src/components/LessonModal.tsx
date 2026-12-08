@@ -721,8 +721,8 @@ export const LessonModal: React.FC<LessonModalProps> = ({
 
   if (loading || !level || !currentExercise || !currentQueued) {
     return (
-      <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-gv-surface border border-gv-border rounded-2xl p-6 text-center">
+      <div className="fixed inset-0 z-50 bg-gv-bg spreadsheet-grid-bg flex items-center justify-center p-4">
+        <div className="bg-gv-surface border border-gv-border rounded-2xl p-6 text-center shadow-lg">
           <CeldiMascot
             mood="thinking"
             size={60}
@@ -749,14 +749,14 @@ export const LessonModal: React.FC<LessonModalProps> = ({
   const isCurrentRevealed = revealedOriginalIndices.has(currentQueued.originalIndex);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-1.5 sm:p-4 animate-fade-in">
-      <div
-        className={`relative bg-gv-surface border border-gv-border rounded-2xl sm:rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col h-[calc(100dvh-0.75rem)] max-h-[96dvh] sm:h-auto sm:max-h-[90vh] transition-all ${
-          shakeScreen ? 'animate-shake' : ''
-        }`}
-      >
-        {/* ── 1. Top Bar (Exit + Progress Bar + Lives) */}
-        <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-gv-border/80 flex items-center gap-2.5 sm:gap-3 bg-gv-surface-high/60 shrink-0">
+    <div
+      className={`fixed inset-0 z-50 bg-gv-surface w-full h-[100dvh] overflow-hidden flex flex-col animate-fade-in transition-all ${
+        shakeScreen ? 'animate-shake' : ''
+      }`}
+    >
+      {/* ── 1. Top Bar (Exit + Progress Bar + Lives) */}
+      <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-gv-border/80 bg-gv-surface-high/60 shrink-0">
+        <div className="max-w-3xl mx-auto w-full flex items-center gap-2.5 sm:gap-3">
           <button
             onClick={() => {
               sound.play('tap');
@@ -799,13 +799,15 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             </div>
           )}
         </div>
+      </div>
 
         {/* ── 2. Middle Exercise Body */}
         {!isCompleted ? (
           <div
             ref={containerRef}
-            className="p-3.5 sm:p-5 flex-1 overflow-y-auto space-y-3 sm:space-y-3.5 spreadsheet-grid-bg"
+            className="p-3.5 sm:p-6 flex-1 overflow-y-auto spreadsheet-grid-bg"
           >
+            <div className="max-w-3xl mx-auto w-full space-y-3 sm:space-y-4">
             {/* Category Row: Level Ref + Exercise Label + Review Badge + Hint Button + Combo */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap">
@@ -1146,6 +1148,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 </div>
               </div>
             )}
+            </div>
           </div>
         ) : (
           /* ── Victory Screen: 3-Stage Gift Protocol (Anticipation -> Ceremony -> Afterglow) */
@@ -1164,7 +1167,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
         {/* ── 3. Bottom Panel (100% Parity with Flutter `_BottomPanel`) */}
         {!isCompleted && (
           <div
-            className={`px-4 py-3.5 sm:px-5 sm:py-4 border-t transition-colors shrink-0 ${
+            className={`px-4 py-3.5 sm:px-6 sm:py-4 pb-safe border-t transition-colors shrink-0 ${
               !isAnswered
                 ? 'bg-gv-surface border-gv-border'
                 : isCorrect
@@ -1172,6 +1175,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 : 'bg-gv-error/15 border-gv-error/50'
             }`}
           >
+            <div className="max-w-3xl mx-auto w-full">
             {isAnswered && (
               <div className="flex items-center gap-3 mb-3.5 animate-pop-up">
                 <CeldiMascot
@@ -1317,6 +1321,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                     })}
               </span>
             </button>
+            </div>
           </div>
         )}
 
@@ -1327,7 +1332,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             onClick={() => setShowHintModal(false)}
           >
             <div
-              className="w-full max-h-[85%] overflow-y-auto bg-gv-surface-high border-t border-gv-border rounded-t-3xl p-4 sm:p-6 space-y-3.5 sm:space-y-4 animate-pop-up"
+              className="w-full max-w-2xl max-h-[85%] overflow-y-auto bg-gv-surface-high border-t sm:border border-gv-border rounded-t-3xl p-4 sm:p-6 space-y-3.5 sm:space-y-4 animate-pop-up"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-10 h-1 bg-gv-border rounded-full mx-auto" />
@@ -1550,7 +1555,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                   onCompleteLevel(level.ref, stars, earnedXp);
                 }
               }}
-              className="w-full py-3.5 rounded-2xl bg-gv-primary hover:bg-gv-accent text-black font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer border-b-4 border-b-gv-primary-dark shadow-xl"
+              className="w-full max-w-md py-3.5 rounded-2xl bg-gv-primary hover:bg-gv-accent text-black font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer border-b-4 border-b-gv-primary-dark shadow-xl"
             >
               {tr(locale, {
                 es: 'CONTINUAR RACHA',
@@ -1563,7 +1568,6 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             </button>
           </div>
         )}
-      </div>
     </div>
   );
 };
